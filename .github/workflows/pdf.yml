@@ -1,0 +1,26 @@
+name: Build PDF
+
+on:
+  push:
+    paths:
+      - "Quinoline Seminar.md"
+      - ".github/workflows/pdf.yml"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install pandoc and weasyprint
+        run: sudo apt-get update && sudo apt-get install -y pandoc weasyprint
+
+      - name: Convert slides to PDF
+        run: pandoc "Quinoline Seminar.md" -o "Quinoline Seminar.pdf" --pdf-engine=weasyprint -V lang=en
+
+      - name: Upload PDF
+        uses: actions/upload-artifact@v4
+        with:
+          name: quinoline-seminar-pdf
+          path: "Quinoline Seminar.pdf"
